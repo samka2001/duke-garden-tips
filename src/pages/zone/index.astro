@@ -1,0 +1,178 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const states = [
+  { slug: "alabama", name: "Alabama", zone: "7b/8a", lastFrost: "Mar 1" },
+  { slug: "alaska", name: "Alaska", zone: "3b–4b", lastFrost: "May 20" },
+  { slug: "arizona", name: "Arizona", zone: "9a/9b", lastFrost: "Feb 15" },
+  { slug: "arkansas", name: "Arkansas", zone: "7a/7b", lastFrost: "Mar 25" },
+  { slug: "california", name: "California", zone: "9a/9b", lastFrost: "Feb 15" },
+  { slug: "colorado", name: "Colorado", zone: "5a/5b", lastFrost: "May 10" },
+  { slug: "connecticut", name: "Connecticut", zone: "6b/7a", lastFrost: "Apr 10" },
+  { slug: "delaware", name: "Delaware", zone: "7a/7b", lastFrost: "Apr 1" },
+  { slug: "florida", name: "Florida", zone: "9a/9b", lastFrost: "Feb 15" },
+  { slug: "georgia", name: "Georgia", zone: "7b/8a", lastFrost: "Mar 10" },
+  { slug: "hawaii", name: "Hawaii", zone: "11a/11b", lastFrost: "None" },
+  { slug: "idaho", name: "Idaho", zone: "5a/5b", lastFrost: "May 5" },
+  { slug: "illinois", name: "Illinois", zone: "5b/6a", lastFrost: "Apr 25" },
+  { slug: "indiana", name: "Indiana", zone: "5b/6a", lastFrost: "Apr 25" },
+  { slug: "iowa", name: "Iowa", zone: "5a/5b", lastFrost: "May 1" },
+  { slug: "kansas", name: "Kansas", zone: "6a", lastFrost: "Apr 18" },
+  { slug: "kentucky", name: "Kentucky", zone: "6b/7a", lastFrost: "Apr 10" },
+  { slug: "louisiana", name: "Louisiana", zone: "8b/9a", lastFrost: "Feb 22" },
+  { slug: "maine", name: "Maine", zone: "4b/5a", lastFrost: "May 15" },
+  { slug: "maryland", name: "Maryland", zone: "7a", lastFrost: "Apr 7" },
+  { slug: "massachusetts", name: "Massachusetts", zone: "6a/6b", lastFrost: "Apr 20" },
+  { slug: "michigan", name: "Michigan", zone: "5b/6a", lastFrost: "May 3" },
+  { slug: "minnesota", name: "Minnesota", zone: "4a/4b", lastFrost: "May 15" },
+  { slug: "mississippi", name: "Mississippi", zone: "8a/8b", lastFrost: "Mar 5" },
+  { slug: "missouri", name: "Missouri", zone: "6a/6b", lastFrost: "Apr 15" },
+  { slug: "montana", name: "Montana", zone: "4a/4b", lastFrost: "May 20" },
+  { slug: "nebraska", name: "Nebraska", zone: "5a/5b", lastFrost: "May 3" },
+  { slug: "nevada", name: "Nevada", zone: "7a/8a", lastFrost: "Mar 15" },
+  { slug: "new-hampshire", name: "New Hampshire", zone: "5a/5b", lastFrost: "May 10" },
+  { slug: "new-jersey", name: "New Jersey", zone: "7a", lastFrost: "Apr 5" },
+  { slug: "new-mexico", name: "New Mexico", zone: "7a/7b", lastFrost: "Apr 10" },
+  { slug: "new-york", name: "New York", zone: "5b/6a", lastFrost: "Apr 25" },
+  { slug: "north-carolina", name: "North Carolina", zone: "7b/8a", lastFrost: "Mar 20" },
+  { slug: "north-dakota", name: "North Dakota", zone: "3b/4a", lastFrost: "May 22" },
+  { slug: "ohio", name: "Ohio", zone: "5b/6a", lastFrost: "Apr 22" },
+  { slug: "oklahoma", name: "Oklahoma", zone: "7a/7b", lastFrost: "Mar 25" },
+  { slug: "oregon", name: "Oregon", zone: "8a/8b", lastFrost: "Mar 15" },
+  { slug: "pennsylvania", name: "Pennsylvania", zone: "6a/6b", lastFrost: "Apr 18" },
+  { slug: "rhode-island", name: "Rhode Island", zone: "6b/7a", lastFrost: "Apr 8" },
+  { slug: "south-carolina", name: "South Carolina", zone: "7b/8a", lastFrost: "Mar 14" },
+  { slug: "south-dakota", name: "South Dakota", zone: "4a/4b", lastFrost: "May 15" },
+  { slug: "tennessee", name: "Tennessee", zone: "7a", lastFrost: "Mar 28" },
+  { slug: "texas", name: "Texas", zone: "8a/8b", lastFrost: "Mar 1" },
+  { slug: "utah", name: "Utah", zone: "6a/6b", lastFrost: "Apr 25" },
+  { slug: "vermont", name: "Vermont", zone: "4b/5a", lastFrost: "May 10" },
+  { slug: "virginia", name: "Virginia", zone: "7a", lastFrost: "Apr 5" },
+  { slug: "washington", name: "Washington", zone: "8a/8b", lastFrost: "Mar 20" },
+  { slug: "west-virginia", name: "West Virginia", zone: "6a", lastFrost: "Apr 12" },
+  { slug: "wisconsin", name: "Wisconsin", zone: "4b/5a", lastFrost: "May 10" },
+  { slug: "wyoming", name: "Wyoming", zone: "4a/4b", lastFrost: "May 22" },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://dukegardentips.com/zone/",
+      "name": "USDA Hardiness Zone Guides — All 50 States",
+      "description": "Find your USDA Hardiness Zone and get a complete planting guide for your state. Frost dates, planting calendars, and zone-specific tips for all 50 US states.",
+      "url": "https://dukegardentips.com/zone/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dukegardentips.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Zone Guides", "item": "https://dukegardentips.com/zone/" }
+      ]
+    }
+  ]
+};
+---
+
+<Layout
+  title="USDA Zone Guides by State — Planting Calendar for All 50 States"
+  description="Complete USDA Hardiness Zone planting guides for all 50 states. Find your last frost date, first fall frost, and zone-specific planting calendar for every state."
+  canonicalUrl="https://dukegardentips.com/zone/"
+  schema={schema}
+>
+
+  <!-- HERO -->
+  <section class="relative bg-forest-950 pt-32 pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15, 45 20, 50 30 C45 35, 35 40, 30 55 C25 40, 15 35, 10 30 C15 20, 25 15, 30 5Z' fill='%23ffffff'/%3E%3C/svg%3E&quot;); background-size: 80px 80px;"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="mb-8 text-white/40 text-sm flex items-center gap-2">
+        <a href="/" class="hover:text-white/70 transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-white/60">Zone Guides</span>
+      </nav>
+      <div class="max-w-2xl animate-fade-up">
+        <p class="text-sage-400 font-medium text-sm tracking-widest uppercase mb-4">All 50 States</p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+          USDA Zone Planting Guides by State
+        </h1>
+        <p class="text-white/60 text-lg">
+          Select your state for frost dates, zone maps, city-by-city comparisons, and Duke's personalized tips for your growing region.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS: most popular -->
+  <section class="py-10 border-b border-forest-900/10" style="background-color: #F2F7EE;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-forest-800/50 text-xs font-bold uppercase tracking-widest mb-4">Most visited state guides:</p>
+      <div class="flex flex-wrap gap-2">
+        {[
+          {slug:"texas",name:"Texas"},{slug:"california",name:"California"},{slug:"florida",name:"Florida"},
+          {slug:"new-york",name:"New York"},{slug:"georgia",name:"Georgia"},{slug:"north-carolina",name:"North Carolina"},
+          {slug:"oregon",name:"Oregon"},{slug:"washington",name:"Washington"},{slug:"colorado",name:"Colorado"},
+          {slug:"tennessee",name:"Tennessee"},
+        ].map(s => (
+          <a
+            href={`/zone/${s.slug}/`}
+            class="bg-forest-700 text-white text-sm font-medium px-3 py-1.5 rounded-full hover:bg-forest-600 transition-all duration-200"
+          >
+            {s.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 50 STATES GRID -->
+  <section class="py-16 lg:py-24" style="background-color: #F2F7EE;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {states.map((st, i) => (
+          <a
+            href={`/zone/${st.slug}/`}
+            class={`card hover:border-forest-300 hover:shadow-md group transition-all reveal delay-${Math.min(i * 20, 200)}`}
+          >
+            <div class="flex items-start justify-between mb-3">
+              <h2 class="font-heading text-lg font-bold text-forest-900 group-hover:text-forest-600 transition-colors">{st.name}</h2>
+              <span class="bg-forest-100 text-forest-700 text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ml-2">{st.zone}</span>
+            </div>
+            <div class="space-y-1.5 text-sm text-forest-800/60">
+              <p>
+                <span class="text-forest-600">❄️ Last frost:</span>
+                <span class="font-medium ml-1">{st.lastFrost === "None" ? "No frost" : st.lastFrost}</span>
+              </p>
+            </div>
+            <div class="mt-4 flex items-center text-forest-600 text-sm font-semibold group-hover:gap-2 transition-all">
+              <span>See {st.name} Guide</span>
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL CTA -->
+  <section class="py-16 bg-gradient-to-br from-forest-700 to-forest-900">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
+        Don't know your zone? Find it by ZIP code
+      </h2>
+      <p class="text-white/60 mb-8">
+        Get your exact USDA zone, last frost date, and a personalized planting calendar — free.
+      </p>
+      <a href="/tools/" class="bg-amber-500 hover:bg-amber-400 text-forest-900 font-bold px-8 py-4 rounded-full transition-colors inline-flex justify-center" id="zone-index-tools-cta">
+        Use Zone Lookup Tool →
+      </a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .font-heading { font-family: var(--font-family-heading); }
+</style>

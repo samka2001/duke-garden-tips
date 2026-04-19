@@ -1,0 +1,768 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import dukeArizonaImg from "../assets/images/duke-arizona.png";
+import tomatoLeavesImg from "../assets/images/tomato_leaves.jpeg";
+import gardenHelperImg from "../assets/images/garden_helper.jpeg";
+import tomatoOnBushes from "../assets/images/tomatoes_on_the_bushes.jpeg";
+
+// Schema.org for homepage: Organization + Person (Duke)
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dukegardentips.com/#organization",
+      name: "Duke Garden Tips",
+      url: "https://dukegardentips.com",
+      logo: "https://dukegardentips.com/images/logo.webp",
+      sameAs: [
+        "https://www.facebook.com/dukegardentips",
+        "https://www.threads.net/@dukegardentips",
+      ],
+      description:
+        "Zone-smart gardening advice for American families. AI-powered planting calendars, crop guides, and expert tips by USDA zone.",
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dukegardentips.com/#duke",
+      name: "Duke",
+      jobTitle: "Master Gardener & Founder",
+      url: "https://dukegardentips.com/about/",
+      worksFor: { "@id": "https://dukegardentips.com/#organization" },
+      knowsAbout: [
+        "USDA Hardiness Zones",
+        "Vegetable Gardening",
+        "Container Gardening",
+        "Raised Bed Gardening",
+        "Pest Diagnosis",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dukegardentips.com/#website",
+      name: "Duke Garden Tips",
+      url: "https://dukegardentips.com",
+      publisher: { "@id": "https://dukegardentips.com/#organization" },
+    },
+  ],
+};
+---
+
+<Layout
+  title="Duke Garden Tips"
+  description="Zone-smart gardening advice for US home gardeners. AI planting calendars, photo diagnosis, and 50-crop guides tailored to your ZIP code and USDA zone."
+  schema={schema}
+>
+  <!-- ============================================================ -->
+  <!-- HERO: About Duke -->
+  <!-- ============================================================ -->
+  <section class="relative bg-forest-950 pt-32 pb-20 overflow-hidden">
+    <!-- Background pattern -->
+    <div
+      class="absolute inset-0 opacity-[0.04]"
+      style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15, 45 20, 50 30 C45 35, 35 40, 30 55 C25 40, 15 35, 10 30 C15 20, 25 15, 30 5Z' fill='%23ffffff'/%3E%3C/svg%3E&quot;); background-size: 80px 80px;"
+    >
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Photo -->
+        <div class="animate-fade-up">
+          <div class="relative">
+            <div
+              class="absolute -inset-6 bg-gradient-to-br from-sage-400/20 to-forest-600/10 rounded-3xl blur-2xl"
+            >
+            </div>
+            <Image
+              src={dukeArizonaImg}
+              alt="Duke — master gardener and founder of Duke Garden Tips, 40 years of backyard experience"
+              class="relative rounded-2xl w-full max-w-lg mx-auto shadow-2xl aspect-[4/5] object-cover object-top"
+              width={520}
+              loading="eager"
+            />
+            <!-- Floating credential badge -->
+            <div
+              class="absolute -bottom-5 -right-5 bg-white rounded-2xl px-5 py-4 shadow-xl animate-float"
+            >
+              <p class="text-forest-800 font-bold text-sm">🌱 Since 1986</p>
+              <p class="text-forest-700/60 text-xs mt-0.5">
+                40 years in the dirt
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Intro text -->
+        <div class="text-white animate-slide-right delay-200">
+          <p
+            class="text-sage-400 font-medium text-sm tracking-widest uppercase mb-4"
+          >
+            Meet your guide
+          </p>
+          <h1
+            class="font-heading text-4xl sm:text-5xl font-bold leading-tight mb-6"
+          >
+            I'm Duke. I've been growing food since before the internet existed.
+          </h1>
+          <p class="text-white/70 text-lg leading-relaxed mb-6">
+            Forty years of raised beds, container gardens, half-acre plots, and
+            every mistake imaginable — across Arizona, Ohio, New York, and
+            beyond. I didn't go to gardening school. I went to the dirt.
+          </p>
+          <p class="text-white/70 text-lg leading-relaxed">
+            Today I share everything I know — for free, in plain English, zone
+            by zone — so American families can grow real food without the
+            guesswork.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mt-8">
+            <a
+              href="https://sowwhat.dukegardentips.com/"
+              target="_blank"
+              rel="noopener"
+              class="btn-primary flex-1 text-center justify-center"
+              id="hero-cta-primary"
+            >
+              Try Garden Copilot Free
+              <svg
+                class="w-5 h-5 flex-shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+            <a
+              href="https://book.dukegardentips.com"
+              target="_blank"
+              rel="noopener"
+              class="btn-secondary flex-1 text-center justify-center"
+              id="hero-cta-secondary"
+            >
+              Read About My Book
+              <svg
+                class="w-5 h-5 flex-shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CREDIBILITY STATS BAR -->
+  <!-- ============================================================ -->
+  <section class="bg-forest-800 py-8 border-b border-forest-700/50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 text-center">
+        <div class="lg:border-r lg:border-white/10 px-4">
+          <p class="text-white font-bold text-3xl font-heading">40+</p>
+          <p class="text-white/50 text-sm mt-1">Years growing food</p>
+        </div>
+        <div class="lg:border-r lg:border-white/10 px-4">
+          <p
+            class="text-white font-bold text-3xl font-heading"
+            data-count="290"
+            data-suffix="K+"
+          >
+            0
+          </p>
+          <p class="text-white/50 text-sm mt-1">Facebook followers</p>
+        </div>
+        <div class="lg:border-r lg:border-white/10 px-4">
+          <p
+            class="text-white font-bold text-3xl font-heading"
+            data-count="4000"
+            data-suffix="+"
+          >
+            0
+          </p>
+          <p class="text-white/50 text-sm mt-1">Masterclass students</p>
+        </div>
+        <div class="px-4">
+          <p class="text-sage-300 font-bold text-3xl font-heading">50</p>
+          <p class="text-white/50 text-sm mt-1">Crops explained</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- BIO SECTION -->
+  <!-- ============================================================ -->
+  <section class="py-20 lg:py-28" style="background-color: #F7F4EF;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <p
+          class="text-sage-500 font-medium text-sm tracking-widest uppercase mb-4"
+        >
+          My story
+        </p>
+        <h2
+          class="font-heading text-3xl sm:text-4xl font-bold text-forest-900 mb-8"
+        >
+          From one dead tomato plant to 40 years of growing food
+        </h2>
+
+        <div
+          class="prose-custom space-y-6 text-forest-800/80 text-lg leading-relaxed"
+        >
+          <p>
+            It started in 1986 with a single raised bed in my backyard in
+            Columbus, Ohio. Zone 6a. I killed more plants than I care to admit
+            that first year — overwatered the peppers, started the tomatoes too
+            late, fought aphids with everything. But that fall I harvested
+            enough tomatoes to fill three bags. I was hooked.
+          </p>
+          <p>
+            Over the next four decades I've grown food in seven different states
+            — from the desert heat of Tucson (Zone 9b) to the short seasons of
+            upstate New York (Zone 5a). Each climate taught me something the
+            last one couldn't. You don't learn about frost dates from a book.
+            You learn them by losing a row of seedlings on a May night you
+            thought was safe.
+          </p>
+          <p>
+            The thing that frustrated me most watching newer gardeners struggle
+            wasn't their effort — it was the advice they were getting. Generic
+            planting calendars that don't match their ZIP code. Diagnoses in
+            Latin. YouTube videos filmed in Zone 10 given to Zone 6 gardeners as
+            if it's the same. It isn't. And it was costing people their harvests
+            and their confidence.
+          </p>
+          <p>
+            That's why I built Garden Copilot and the Backyard Masterclass. Not
+            to sell something — to fix something. Every tip on this site is
+            zone-specific, tested in actual dirt, and written the way a neighbor
+            would explain it: in plain English.
+          </p>
+          <p
+            class="font-semibold text-forest-900 border-l-4 border-sage-400 pl-5 italic"
+          >
+            "I believe every American family can grow real food at home — if
+            they have the right information for their zone."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- EXPERTISE / CREDENTIALS -->
+  <!-- ============================================================ -->
+  <section class="py-20 lg:py-28" style="background-color: #F2F7EE;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal">
+        <p
+          class="text-sage-500 font-medium text-sm tracking-widest uppercase mb-3"
+        >
+          Experience & expertise
+        </p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-forest-900">
+          What 40 years in the dirt teaches you
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="card reveal delay-100 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center mb-5 group-hover:bg-forest-600 transition-colors duration-300"
+          >
+            <span class="text-2xl">🗺️</span>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-forest-900 mb-3">
+            USDA Zones 3–11
+          </h3>
+          <p class="text-forest-800/60 leading-relaxed">
+            Grown food across every major climate zone in the US. Each zone has
+            its own rhythm, timing, and set of challenges. Zone-specific advice
+            isn't optional — it's the whole game.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card reveal delay-200 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center mb-5 group-hover:bg-forest-600 transition-colors duration-300"
+          >
+            <span class="text-2xl">🥬</span>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-forest-900 mb-3">
+            50+ Crops Mastered
+          </h3>
+          <p class="text-forest-800/60 leading-relaxed">
+            From tomatoes and peppers to the trickier ones: artichokes, sweet
+            potatoes, celery. Full growing guides — soil prep through harvest —
+            for every crop I teach.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card reveal delay-300 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center mb-5 group-hover:bg-forest-600 transition-colors duration-300"
+          >
+            <span class="text-2xl">🔍</span>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-forest-900 mb-3">
+            Plant Diagnosis
+          </h3>
+          <p class="text-forest-800/60 leading-relaxed">
+            Recognized and treated hundreds of plant diseases and pest
+            infestations without a lab. Pattern recognition built over decades.
+            Now powered by AI in Garden Copilot.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card reveal delay-100 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center mb-5 group-hover:bg-forest-600 transition-colors duration-300"
+          >
+            <span class="text-2xl">🪴</span>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-forest-900 mb-3">
+            Container & Raised Beds
+          </h3>
+          <p class="text-forest-800/60 leading-relaxed">
+            Apartment balconies, cedar raised beds, 5-gallon buckets —
+            small-space growing is its own skill set. I've done it all and teach
+            it all.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card reveal delay-200 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center mb-5 group-hover:bg-forest-600 transition-colors duration-300"
+          >
+            <span class="text-2xl">🌿</span>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-forest-900 mb-3">
+            Organic Methods Only
+          </h3>
+          <p class="text-forest-800/60 leading-relaxed">
+            No synthetic pesticides. No shortcuts that hurt the soil long-term.
+            Everything I teach — companion planting, compost, organic pest
+            control — works with nature, not against it.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card reveal delay-300 group">
+          <div
+            class="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center mb-5 group-hover:bg-forest-600 transition-colors duration-300"
+          >
+            <span class="text-2xl">👨‍👩‍👧‍👦</span>
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-forest-900 mb-3">
+            Built for Families
+          </h3>
+          <p class="text-forest-800/60 leading-relaxed">
+            290K+ Facebook community of American home gardeners. Most are women
+            40–65 growing food for their family. That's who I write for —
+            practical, time-tested, jargon-free.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- MISSION STATEMENT -->
+  <!-- ============================================================ -->
+  <section
+    class="py-20 lg:py-24 bg-gradient-to-br from-forest-700 via-forest-800 to-forest-900 relative overflow-hidden"
+  >
+    <div
+      class="absolute top-0 right-0 w-96 h-96 bg-sage-400/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3"
+    >
+    </div>
+    <div
+      class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal"
+    >
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-6">
+        My mission: make home food growing accessible to every American family
+      </h2>
+      <p class="text-white/70 text-lg leading-relaxed mb-8">
+        Whether you have a quarter-acre backyard or three pots on a fire escape
+        — if you know your zone and your timing, you can grow real food. That's
+        what I teach. That's what Garden Copilot does. That's what the Backyard
+        Masterclass delivers.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="https://sowwhat.dukegardentips.com/"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary justify-center"
+          id="about-cta-copilot"
+        >
+          Try Garden Copilot Free →
+        </a>
+        <a
+          href="https://book.dukegardentips.com"
+          target="_blank"
+          rel="noopener"
+          class="btn-secondary justify-center"
+          id="about-cta-masterclass"
+        >
+          Read About Masterclass →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- DUKE'S PRODUCTS -->
+  <!-- ============================================================ -->
+  <section class="py-20 lg:py-28" style="background-color: #F7F4EF;">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal">
+        <p
+          class="text-sage-500 font-medium text-sm tracking-widest uppercase mb-3"
+        >
+          Duke's products
+        </p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-forest-900">
+          I built these because the alternatives weren't good enough
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Garden Copilot -->
+        <div
+          class="card reveal delay-100 border-2 border-forest-600/20 hover:border-forest-600/40 relative overflow-hidden"
+        >
+          <span
+            class="absolute top-4 right-4 bg-forest-600 text-white text-xs font-bold px-3 py-1 rounded-full"
+            >AI-Powered</span
+          >
+          <div class="mb-4">
+            <h3 class="font-heading text-2xl font-bold text-forest-900 mb-2">
+              Garden Copilot App
+            </h3>
+            <p class="text-sage-500 text-sm font-medium">Why I built it</p>
+          </div>
+          <p class="text-forest-800/70 leading-relaxed mb-6">
+            I was tired of watching gardeners fail because of bad timing and
+            wrong-zone advice. Copilot takes your ZIP code and gives you a
+            planting calendar for your exact frost dates. Snap a photo of a sick
+            leaf — it tells you what's wrong in plain English. It's the AI
+            companion I wish I'd had in 1986.
+          </p>
+          <div class="flex items-center justify-between">
+            <p class="text-forest-900 font-bold">Free 3-day trial</p>
+            <a
+              href="https://sowwhat.dukegardentips.com/"
+              target="_blank"
+              rel="noopener"
+              class="btn-primary !py-3 !px-6"
+              id="about-product-copilot-cta"
+            >
+              Start Free Trial →
+            </a>
+          </div>
+        </div>
+
+        <!-- Backyard Masterclass -->
+        <div
+          class="card reveal delay-200 border-2 border-forest-700/20 hover:border-forest-700/40 relative overflow-hidden"
+        >
+          <span
+            class="absolute top-4 right-4 bg-forest-700 text-white text-xs font-bold px-3 py-1 rounded-full"
+            >Complete System</span
+          >
+          <div class="mb-4">
+            <h3 class="font-heading text-2xl font-bold text-forest-900 mb-2">
+              Backyard Masterclass
+            </h3>
+            <p class="text-sage-500 text-sm font-medium">Why I built it</p>
+          </div>
+          <p class="text-forest-800/70 leading-relaxed mb-6">
+            After 40 years of "you should write all this down," I finally did.
+            Six comprehensive modules covering everything from soil prep to
+            long-term storage. Guides for 50 crops. Organic pest solutions. It's
+            the complete system I wished someone had handed me in 1986.
+          </p>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-forest-900 font-bold">One-time purchase</p>
+              <p class="text-forest-800/50 text-xs">
+                30-day money-back guarantee
+              </p>
+            </div>
+            <a
+              href="https://ko-fi.com/s/9e672e218d"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-forest-700 to-forest-600 text-white font-semibold py-3 px-6 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+              id="about-product-masterclass-cta"
+            >
+              Get the Masterclass →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: LATEST BLOG POSTS (TZ 3.6) -->
+  <!-- ============================================================ -->
+  <section
+    id="latest-blog"
+    class="py-20 lg:py-28"
+    style="background-color: #F7F4EF;"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center mb-14 reveal">
+        <p
+          class="text-sage-500 font-medium text-sm tracking-widest uppercase mb-3"
+        >
+          Fresh from the garden
+        </p>
+        <h2
+          class="font-heading text-3xl sm:text-4xl font-bold text-forest-900 mb-4"
+        >
+          Latest from the Garden Blog
+        </h2>
+        <p class="text-forest-800/60 text-lg max-w-2xl mx-auto">
+          Zone-specific tips, seasonal guides, and plant diagnostics — updated
+          weekly.
+        </p>
+      </div>
+
+      <!-- Blog Cards -->
+      <div class="grid md:grid-cols-3 gap-8 mb-10">
+        <!-- Blog Card 1 -->
+        <article class="card reveal delay-100 !p-0 overflow-hidden group">
+          <div
+            class="h-48 bg-gradient-to-br from-sage-300 to-forest-600 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-forest-900/20 group-hover:bg-forest-900/10 transition-colors z-10"
+            >
+            </div>
+            <Image
+              src={tomatoOnBushes}
+              alt="Tomatoes"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute bottom-3 left-3 z-20">
+              <span
+                class="bg-white/90 text-forest-800 text-xs font-bold px-3 py-1 rounded-full shadow"
+                >Zone Guide</span
+              >
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span
+                class="bg-sage-100 text-forest-700 text-xs font-bold px-2.5 py-0.5 rounded-md"
+                >Zone Guide</span
+              >
+              <time
+                class="text-forest-800/50 text-sm font-medium"
+                datetime="2026-04-15">Apr 15, 2026</time
+              >
+            </div>
+            <h3
+              class="font-heading text-lg font-semibold text-forest-900 mt-2 mb-2 group-hover:text-forest-600 transition-colors"
+            >
+              When to Plant Tomatoes: Complete Guide by USDA Zone (2026)
+            </h3>
+            <p class="text-forest-800/60 text-sm leading-relaxed line-clamp-2">
+              Plant tomatoes indoors 6–8 weeks before last frost. Zone 7
+              gardeners should start seeds by mid-March for June transplanting.
+            </p>
+            <a
+              href="/blog/when-to-plant-tomatoes-usda-zone/"
+              class="inline-flex items-center gap-1 text-forest-600 font-medium text-sm mt-4 hover:gap-2 transition-all"
+            >
+              Read More
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blog Card 2 -->
+        <article class="card reveal delay-200 !p-0 overflow-hidden group">
+          <div
+            class="h-48 bg-gradient-to-br from-sage-400 to-forest-700 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-forest-900/20 group-hover:bg-forest-900/10 transition-colors z-10"
+            >
+            </div>
+            <Image
+              src={tomatoLeavesImg}
+              alt="Plant Leaves"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute bottom-3 left-3 z-20">
+              <span
+                class="bg-white/90 text-forest-800 text-xs font-bold px-3 py-1 rounded-full shadow"
+                >Pest &amp; Disease</span
+              >
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span
+                class="bg-sage-100 text-forest-700 text-xs font-bold px-2.5 py-0.5 rounded-md"
+                >Pest & Disease</span
+              >
+              <time
+                class="text-forest-800/50 text-sm font-medium"
+                datetime="2026-04-12">Apr 12, 2026</time
+              >
+            </div>
+            <h3
+              class="font-heading text-lg font-semibold text-forest-900 mt-2 mb-2 group-hover:text-forest-600 transition-colors"
+            >
+              Tomato Leaves Turning Yellow: 7 Causes and Fixes
+            </h3>
+            <p class="text-forest-800/60 text-sm leading-relaxed line-clamp-2">
+              Yellow tomato leaves usually signal nitrogen deficiency,
+              overwatering, or early blight. Here's how to diagnose each cause
+              fast.
+            </p>
+            <a
+              href="/blog/tomato-leaves-turning-yellow/"
+              class="inline-flex items-center gap-1 text-forest-600 font-medium text-sm mt-4 hover:gap-2 transition-all"
+            >
+              Read More
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blog Card 3 -->
+        <article class="card reveal delay-300 !p-0 overflow-hidden group">
+          <div
+            class="h-48 bg-gradient-to-br from-forest-400 to-sage-500 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-forest-900/20 group-hover:bg-forest-900/10 transition-colors z-10"
+            >
+            </div>
+            <Image
+              src={gardenHelperImg}
+              alt="Garden Tools"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute bottom-3 left-3 z-20">
+              <span
+                class="bg-white/90 text-forest-800 text-xs font-bold px-3 py-1 rounded-full shadow"
+                >Tools &amp; Gear</span
+              >
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span
+                class="bg-sage-100 text-forest-700 text-xs font-bold px-2.5 py-0.5 rounded-md"
+                >Tools & Gear</span
+              >
+              <time
+                class="text-forest-800/50 text-sm font-medium"
+                datetime="2026-04-10">Apr 10, 2026</time
+              >
+            </div>
+            <h3
+              class="font-heading text-lg font-semibold text-forest-900 mt-2 mb-2 group-hover:text-forest-600 transition-colors"
+            >
+              Best Garden AI Apps for US Home Gardeners 2026
+            </h3>
+            <p class="text-forest-800/60 text-sm leading-relaxed line-clamp-2">
+              Garden Copilot leads our roundup of AI gardening assistants with
+              zone-aware calendars and real-time photo diagnosis.
+            </p>
+            <a
+              href="/blog/best-garden-ai-apps-2026/"
+              class="inline-flex items-center gap-1 text-forest-600 font-medium text-sm mt-4 hover:gap-2 transition-all"
+            >
+              Read More
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- View All -->
+      <div class="text-center reveal">
+        <a
+          href="/blog/"
+          class="btn-secondary--dark btn-secondary"
+          id="blog-view-all-cta"
+        >
+          View All Articles
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

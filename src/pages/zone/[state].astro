@@ -1,0 +1,283 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { STATES } from '../../data/states';
+
+// ASTRO STATIC PATHS — generates one page per state slug
+export function getStaticPaths() {
+  return Object.keys(STATES).map(slug => ({
+    params: { state: slug },
+    props: { slug },
+  }));
+}
+
+const { state: stateSlug } = Astro.params;
+const stateData = STATES[stateSlug];
+
+if (!stateData) {
+  return Astro.redirect('/404');
+}
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": `https://dukegardentips.com/zone/${stateSlug}/#article`,
+      "headline": `${stateData.name} Vegetable Planting Guide by City + USDA Zone (2026)`,
+      "description": `Complete ${stateData.name} vegetable gardening guide. USDA Zone ${stateData.primaryZone}. Last frost dates, planting calendar, and zone-specific tips for ${stateData.majorCities[0]?.city} and beyond.`,
+      "author": { "@id": "https://dukegardentips.com/#duke" },
+      "publisher": { "@id": "https://dukegardentips.com/#organization" },
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": stateData.faq.map(item => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": { "@type": "Answer", "text": item.a }
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dukegardentips.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Zone Guides", "item": "https://dukegardentips.com/zone/" },
+        { "@type": "ListItem", "position": 3, "name": `${stateData.name} Planting Guide`, "item": `https://dukegardentips.com/zone/${stateSlug}/` }
+      ]
+    }
+  ]
+};
+---
+
+<Layout
+  title={`${stateData.name} Vegetable Planting Guide by City + USDA Zone (2026)`}
+  description={`Complete ${stateData.name} vegetable garden guide. Last frost dates, planting calendar, USDA Zone ${stateData.primaryZone} tips for ${stateData.majorCities.slice(0,3).map(c=>c.city).join(', ')} and all of ${stateData.name}.`}
+  canonicalUrl={`https://dukegardentips.com/zone/${stateSlug}/`}
+  schema={schema}
+>
+
+  <!-- HERO -->
+  <section class="relative bg-forest-950 pt-32 pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15, 45 20, 50 30 C45 35, 35 40, 30 55 C25 40, 15 35, 10 30 C15 20, 25 15, 30 5Z' fill='%23ffffff'/%3E%3C/svg%3E&quot;); background-size: 80px 80px;"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="mb-8 text-white/40 text-sm flex items-center gap-2 flex-wrap">
+        <a href="/" class="hover:text-white/70 transition-colors">Home</a>
+        <span>/</span>
+        <a href="/zone/" class="hover:text-white/70 transition-colors">Zone Guides</a>
+        <span>/</span>
+        <span class="text-white/60">{stateData.name}</span>
+      </nav>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade-up">
+          <p class="text-sage-400 font-medium text-sm tracking-widest uppercase mb-4">State growing guide</p>
+          <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-5 leading-tight">
+            {stateData.name} Planting Guide
+          </h1>
+          <p class="text-white/70 text-lg leading-relaxed">
+            USDA Zone {stateData.primaryZone} · Last frost {stateData.lastFrost} · First frost {stateData.firstFrost} · {stateData.growingDays >= 360 ? 'Year-round' : `${stateData.growingDays} days`}
+          </p>
+          <p class="text-white/60 text-lg mt-3 leading-relaxed">
+            Zone-specific planting calendar, major city frost dates, top crops, and Duke's tips for growing food in {stateData.name}.
+          </p>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="grid grid-cols-2 gap-4 animate-slide-right delay-200">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+            <p class="text-white/40 text-xs font-medium uppercase tracking-widest mb-2">Primary Zone</p>
+            <p class="text-sage-300 font-bold text-3xl font-heading">{stateData.primaryZone}</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+            <p class="text-white/40 text-xs font-medium uppercase tracking-widest mb-2">Last Frost</p>
+            <p class="text-sage-300 font-bold text-xl font-heading">{stateData.lastFrost === 'None' ? 'No frost' : stateData.lastFrost}</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+            <p class="text-white/40 text-xs font-medium uppercase tracking-widest mb-2">First Fall Frost</p>
+            <p class="text-sage-300 font-bold text-xl font-heading">{stateData.firstFrost === 'None' ? 'No frost' : stateData.firstFrost}</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+            <p class="text-white/40 text-xs font-medium uppercase tracking-widest mb-2">Growing Season</p>
+            <p class="text-sage-300 font-bold text-xl font-heading">{stateData.growingDays >= 360 ? 'Year-round' : `${stateData.growingDays} days`}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITY FROST DATES TABLE -->
+  <section class="py-16 lg:py-24" style="background-color: #F2F7EE;">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 reveal">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-3">
+          Frost Dates by City — {stateData.name}
+        </h2>
+        <p class="text-forest-800/60">
+          Average frost dates for major {stateData.name} cities. Use these to calculate your indoor start dates and transplant windows.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-forest-900/10 shadow-sm reveal delay-100">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-forest-800 text-white">
+              <th class="text-left px-5 py-4 font-semibold">City</th>
+              <th class="text-left px-5 py-4 font-semibold">USDA Zone</th>
+              <th class="text-left px-5 py-4 font-semibold">Last Spring Frost</th>
+              <th class="text-left px-5 py-4 font-semibold">First Fall Frost</th>
+              <th class="text-left px-5 py-4 font-semibold">Tomato Transplant Window</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-forest-900/5">
+            {stateData.majorCities.map((city, i) => (
+              <tr class={i % 2 === 0 ? 'bg-white' : 'bg-sage-50/40'}>
+                <td class="px-5 py-3.5 font-semibold text-forest-900">{city.city}</td>
+                <td class="px-5 py-3.5">
+                  <span class="bg-forest-100 text-forest-700 px-2.5 py-0.5 rounded-full text-xs font-bold">{city.zone}</span>
+                </td>
+                <td class="px-5 py-3.5 text-forest-800/70">{city.lastFrost === 'None' ? 'No frost' : city.lastFrost}</td>
+                <td class="px-5 py-3.5 text-forest-800/70">{city.firstFrost === 'None' ? 'No frost' : city.firstFrost}</td>
+                <td class="px-5 py-3.5 text-forest-600 font-medium">
+                  {city.lastFrost === 'None' ? 'Year-round' : `~2 wks after (${city.lastFrost})`}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-forest-800/40 text-xs mt-3 italic">
+        Average dates based on 30-year NOAA climate normals. Individual years may vary ±2 weeks. Use the <a href="/tools/" class="underline hover:text-forest-600">Zone Lookup Tool</a> for ZIP-specific dates.
+      </p>
+    </div>
+  </section>
+
+  <!-- DUKE'S TIPS + CHALLENGES + TOP CROPS -->
+  <section class="py-16 lg:py-24" style="background-color: #F7F4EF;">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Tips -->
+        <div class="reveal">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-6">
+            Duke's Top Tips for {stateData.name} Gardeners
+          </h2>
+          <ul class="space-y-4">
+            {stateData.tips.map(tip => (
+              <li class="flex items-start gap-4 p-4 bg-white rounded-xl border border-forest-900/8">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-forest-600 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+                <span class="text-forest-800/70 leading-relaxed text-sm">{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Challenges + Top Crops -->
+        <div class="space-y-8 reveal delay-100">
+          <div>
+            <h2 class="font-heading text-2xl font-bold text-forest-900 mb-5">
+              Common Challenges in {stateData.name}
+            </h2>
+            <ul class="space-y-3">
+              {stateData.challenges.map(ch => (
+                <li class="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200/60 rounded-xl">
+                  <span class="text-amber-500 font-bold shrink-0">⚠</span>
+                  <span class="text-forest-800/70 text-sm">{ch}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="font-heading text-2xl font-bold text-forest-900 mb-5">
+              Best Crops for {stateData.name}
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {stateData.topCrops.map(crop => (
+                <span class="bg-forest-100 text-forest-800 px-3 py-1.5 rounded-full text-sm font-medium">
+                  {crop}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BLOCK -->
+  <section class="py-14 bg-gradient-to-br from-forest-700 to-forest-900 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-sage-400/10 rounded-full blur-3xl"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-8 reveal">
+        <div class="flex-1 text-center lg:text-left">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-3">
+            Get exact dates for your ZIP code in {stateData.name}
+          </h2>
+          <p class="text-white/60 text-lg">
+            City averages are a starting point. Your actual microclimate matters — enter your ZIP for precise frost dates.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+          <a href="/tools/" class="btn-primary justify-center" id={`zone-${stateSlug}-tools-cta`}>
+            Free Zone Lookup →
+          </a>
+          <a href="https://sowwhat.dukegardentips.com/" target="_blank" rel="noopener" class="bg-amber-500 hover:bg-amber-400 text-forest-900 font-bold px-6 py-3 rounded-full transition-colors justify-center flex items-center" id={`zone-${stateSlug}-copilot-cta`}>
+            Try Copilot Free →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 lg:py-24" style="background-color: #F2F7EE;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-10 reveal">
+        Frequently Asked Questions — {stateData.name} Gardening
+      </h2>
+      <div class="space-y-4 reveal delay-100">
+        {stateData.faq.map(item => (
+          <div class="bg-white border border-forest-900/10 rounded-xl p-6">
+            <h3 class="font-semibold text-forest-900 mb-3">{item.q}</h3>
+            <p class="text-forest-800/70 leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE OTHER STATES -->
+  <section class="py-14 lg:py-16" style="background-color: #F7F4EF;">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading text-xl font-bold text-forest-900 mb-6 reveal">Browse other state guides:</h2>
+      <div class="flex flex-wrap gap-2 reveal delay-100">
+        {[
+          {slug:"texas",name:"Texas"},{slug:"california",name:"California"},{slug:"florida",name:"Florida"},
+          {slug:"new-york",name:"New York"},{slug:"georgia",name:"Georgia"},{slug:"north-carolina",name:"North Carolina"},
+          {slug:"oregon",name:"Oregon"},{slug:"washington",name:"Washington"},{slug:"colorado",name:"Colorado"},
+          {slug:"tennessee",name:"Tennessee"},{slug:"ohio",name:"Ohio"},{slug:"pennsylvania",name:"Pennsylvania"},
+          {slug:"virginia",name:"Virginia"},{slug:"illinois",name:"Illinois"},{slug:"missouri",name:"Missouri"},
+          {slug:"arizona",name:"Arizona"},{slug:"minnesota",name:"Minnesota"},{slug:"michigan",name:"Michigan"},
+        ].filter(s => s.slug !== stateSlug).map(s => (
+          <a
+            href={`/zone/${s.slug}/`}
+            class="bg-white border border-forest-200 text-forest-700 text-sm font-medium px-3 py-1.5 rounded-full hover:bg-forest-600 hover:text-white hover:border-forest-600 transition-all duration-200"
+          >
+            {s.name}
+          </a>
+        ))}
+        <a href="/zone/" class="bg-forest-100 text-forest-600 text-sm font-medium px-3 py-1.5 rounded-full hover:bg-forest-600 hover:text-white transition-all duration-200">
+          All 50 States →
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .font-heading { font-family: var(--font-family-heading); }
+</style>

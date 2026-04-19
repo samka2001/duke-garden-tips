@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://dukegardentips.com/blog/tomato-leaves-turning-yellow/#article",
+      "headline": "Tomato Leaves Turning Yellow: 7 Causes and Fixes",
+      "description": "Yellow tomato leaves usually signal nitrogen deficiency, overwatering, or early blight. Here's how to diagnose each cause fast.",
+      "author": { "@id": "https://dukegardentips.com/#duke" },
+      "publisher": { "@id": "https://dukegardentips.com/#organization" },
+      "datePublished": "2026-04-12",
+      "dateModified": "2026-04-12",
+      "image": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=800",
+      "mainEntityOfPage": "https://dukegardentips.com/blog/tomato-leaves-turning-yellow/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why are the bottom leaves of my tomato plant turning yellow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is often nitrogen deficiency or early blight. If the leaves are uniformly yellow, it's likely nitrogen. If they have brown spots with halos, it's early blight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can overwatered tomatoes recover from yellow leaves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if the roots haven't rotted. Stop watering immediately and let the top two inches of soil dry out completely before watering again."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dukegardentips.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Garden Tips", "item": "https://dukegardentips.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Tomato Leaves Turning Yellow", "item": "https://dukegardentips.com/blog/tomato-leaves-turning-yellow/" }
+      ]
+    }
+  ]
+};
+---
+
+<Layout
+  title="Tomato Leaves Turning Yellow: 7 Causes and Fixes"
+  description="Yellow tomato leaves usually signal nitrogen deficiency, overwatering, or early blight. Here's how to diagnose each cause fast."
+  canonicalUrl="https://dukegardentips.com/blog/tomato-leaves-turning-yellow/"
+  schema={schema}
+>
+
+  <!-- ============================================================ -->
+  <!-- ARTICLE HEADER -->
+  <!-- ============================================================ -->
+  <section class="relative bg-forest-950 pt-32 pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15, 45 20, 50 30 C45 35, 35 40, 30 55 C25 40, 15 35, 10 30 C15 20, 25 15, 30 5Z' fill='%23ffffff'/%3E%3C/svg%3E&quot;); background-size: 80px 80px;"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="mb-8 text-white/40 text-sm flex items-center gap-2 flex-wrap">
+        <a href="/" class="hover:text-white/70 transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-white/70 transition-colors">Garden Tips</a>
+        <span>/</span>
+        <span class="text-white/60">Tomato Leaves Yellowing</span>
+      </nav>
+
+      <!-- Category + date -->
+      <div class="flex items-center gap-3 mb-6 flex-wrap">
+        <span class="bg-sage-400/20 text-sage-300 text-xs font-bold px-3 py-1 rounded-full">Pest & Disease</span>
+        <time class="text-white/40 text-sm" datetime="2026-04-12">April 12, 2026</time>
+        <span class="text-white/20">·</span>
+        <span class="text-white/40 text-sm">6 min read</span>
+      </div>
+
+      <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6 animate-fade-up">
+        Tomato Leaves Turning Yellow: 7 Causes and Fixes
+      </h1>
+
+      <p class="text-white/70 text-lg leading-relaxed max-w-3xl animate-fade-up delay-100">
+        Yellow tomato leaves usually signal nitrogen deficiency, overwatering, or fungal issues like early blight. Don't panic — most problems can be fixed quickly if identified in time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- HERO IMAGE -->
+  <!-- ============================================================ -->
+  <section class="bg-forest-950 pb-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-2xl overflow-hidden aspect-[21/9] shadow-2xl bg-forest-900 border border-white/10 animate-fade-up delay-200">
+        <img
+          src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=1200"
+          alt="Close up of tomato plant leaves"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent flex items-end p-6">
+          <p class="text-white/80 text-sm">Correctly identifying the cause of yellow leaves is half the battle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ARTICLE BODY -->
+  <!-- ============================================================ -->
+  <article class="py-16 lg:py-24" style="background-color: #F7F4EF;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Author byline -->
+      <div class="flex items-center gap-4 mb-12 pb-8 border-b border-forest-900/10">
+        <img src="/images/duke-validated.png" alt="Duke" class="w-14 h-14 rounded-full object-cover shadow-md" width="56" height="56" />
+        <div>
+          <p class="text-forest-900 font-semibold">Written by Duke</p>
+          <p class="text-forest-800/50 text-sm">Master Gardener · 40 years growing food · Zones 3–11</p>
+        </div>
+      </div>
+
+      <!-- ===== Introduction ===== -->
+      <section class="mb-14">
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          You step out into the garden to admire your tomato plants, only to notice that the lush green foliage is starting to develop yellow patches. This is one of the most common issues tomato growers face, but it's also one of the most misunderstood.
+        </p>
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          Before you reach for the fertilizer or fungicide, you need to understand <em>which</em> leaves are turning yellow, and exactly what the yellowing looks like. Often, what you think is a disease is just a water problem, and diagnosing it correctly is the difference between saving your harvest and losing the plant.
+        </p>
+      </section>
+
+      <!-- ===== H2: Nitrogen Deficiency ===== -->
+      <section class="mb-14">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-6">
+          1. Nitrogen Deficiency
+        </h2>
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          If the older, lower leaves are turning uniformly pale green or yellow while the newer foliage near the top of the plant remains dark green, your plant is likely lacking nitrogen. The plant is literally cannibalizing itself—moving mobile nutrients from old growth to support new growth.
+        </p>
+        <div class="bg-sage-50 border-l-4 border-sage-500 p-5 rounded-r-xl">
+          <p class="text-forest-900 font-semibold mb-2">How to Fix It:</p>
+          <p class="text-forest-800/80">Apply a balanced, water-soluble organic fertilizer. Liquid fish emulsion is excellent for a quick nitrogen boost. You should see improvement in the new growth within a week.</p>
+        </div>
+      </section>
+
+      <!-- ===== H2: Early Blight ===== -->
+      <section class="mb-14">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-6">
+          2. Early Blight (Fungal Infection)
+        </h2>
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          Early blight is a fungal disease that starts as small, brown spots with concentric rings (like a target or bullseye) surrounded by a yellow halo. It almost always begins on the lowest leaves—the ones closest to the soil—and spreads upward as the season progresses.
+        </p>
+        <div class="bg-sage-50 border-l-4 border-sage-500 p-5 rounded-r-xl">
+          <p class="text-forest-900 font-semibold mb-2">How to Fix It:</p>
+          <p class="text-forest-800/80">Remove affected leaves immediately (do not compost them). Avoid overhead watering to keep foliage dry. Apply a copper fungicide or an organic biofungicide (like <em>Bacillus subtilis</em>) to prevent further spread.</p>
+        </div>
+      </section>
+
+      <!-- ===== H2: Overwatering ===== -->
+      <section class="mb-14">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-6">
+          3. Overwatering & Poor Drainage
+        </h2>
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          Tomatoes hate "wet feet." Constant waterlogging starves the roots of oxygen, leading to generalized yellowing across the entire plant, not just the bottom leaves. If your area has seen heavy rains or you've been watering daily, this is likely the culprit.
+        </p>
+        <div class="bg-forest-50 border border-forest-200 rounded-xl p-5">
+          <p class="text-forest-800 text-sm font-medium">💡 <strong>Pro tip:</strong> Check soil moisture by plunging your finger two inches into the dirt. If it feels wet, don't water. Let the top inch of soil dry out entirely between waterings to encourage deep root growth.</p>
+        </div>
+      </section>
+
+      <!-- ===== CTA Block #1 (mid-article) ===== -->
+      <div class="my-14 rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 p-8 text-center shadow-xl">
+        <p class="text-sage-300 text-sm font-medium tracking-widest uppercase mb-3">Garden Copilot AI</p>
+        <h3 class="font-heading text-2xl font-bold text-white mb-3">
+          Not sure what's wrong? Just snap a photo.
+        </h3>
+        <p class="text-white/60 mb-6 max-w-lg mx-auto">
+          If you can't tell Early Blight from Septoria, use <strong>Garden Copilot</strong>. Snap a photo of the affected leaf, and our AI will instantly identify the disease and give you an organic treatment plan.
+        </p>
+        <a href="https://sowwhat.dukegardentips.com/" target="_blank" rel="noopener" class="btn-primary justify-center inline-flex" id="article-cta-copilot-mid">
+          Diagnose My Plant Free →
+        </a>
+      </div>
+
+      <!-- ===== H2: Magnesium Deficiency ===== -->
+      <section class="mb-14">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-6">
+          4. Magnesium Deficiency
+        </h2>
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          Look for "interveinal chlorosis" on older leaves — this means the leaf tissue turns yellow while the leaf veins remain distinctly green and pronounced. It creates a striking, mottled pattern.
+        </p>
+        <div class="bg-sage-50 border-l-4 border-sage-500 p-5 rounded-r-xl">
+          <p class="text-forest-900 font-semibold mb-2">How to Fix It:</p>
+          <p class="text-forest-800/80">Dissolve 1 tablespoon of Epsom salts (magnesium sulfate) per gallon of water and apply it directly to the root zone, or use it as a foliar spray early in the morning.</p>
+        </div>
+      </section>
+
+      <!-- ===== H2: Natural Aging ===== -->
+      <section class="mb-14">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-forest-900 mb-6">
+          5. Natural Aging
+        </h2>
+        <p class="text-forest-800/70 text-lg leading-relaxed mb-4">
+          Don't panic! As a tomato plant grows, the very lowest leaves naturally age, turn yellow, and die off because they are heavily shaded by the upper canopy. If it's just the bottom branch or two and the rest of the plant looks vigorous, it's just nature taking its course.
+        </p>
+        <div class="bg-sage-50 border-l-4 border-sage-500 p-5 rounded-r-xl">
+          <p class="text-forest-900 font-semibold mb-2">How to Fix It:</p>
+          <p class="text-forest-800/80">Simply prune off the yellowing lower leaves up to the first fruit cluster. This not only makes the plant look better but drastically improves airflow and reduces the risk of soil-borne diseases splashing up onto the plant.</p>
+        </div>
+      </section>
+
+    </div>
+  </article>
+
+</Layout>
+
+<style>
+  .font-heading { font-family: var(--font-family-heading); }
+</style>

@@ -1,0 +1,196 @@
+---
+// Header component — sticky, responsive with mobile burger menu
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-18 lg:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group" id="header-logo">
+        <img
+          src="/images/logo.webp"
+          alt="Duke Garden Tips"
+          class="w-10 h-10 rounded-lg transition-transform duration-300 group-hover:scale-110"
+          width="40"
+          height="40"
+        />
+        <span class="font-heading text-xl font-bold text-white header-scrolled-text transition-colors duration-300">
+          Duke Garden Tips
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8" id="desktop-nav">
+        <a href="/zone/" class="text-white/80 hover:text-white font-medium transition-colors duration-200 text-[0.95rem] header-scrolled-link">
+          Zones
+        </a>
+        <a href="/blog/" class="text-white/80 hover:text-white font-medium transition-colors duration-200 text-[0.95rem] header-scrolled-link">
+          Blog
+        </a>
+        <a href="/tools/" class="text-white/80 hover:text-white font-medium transition-colors duration-200 text-[0.95rem] header-scrolled-link">
+          Tools
+        </a>
+        <a href="/products/" class="text-white/80 hover:text-white font-medium transition-colors duration-200 text-[0.95rem] header-scrolled-link">
+          Products
+        </a>
+        <a
+          href="https://sowwhat.dukegardentips.com/"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary !py-2.5 !px-5 !text-sm !rounded-lg"
+          id="header-cta"
+        >
+          Try Copilot Free
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile: CTA + Burger -->
+      <div class="flex items-center gap-3 lg:hidden">
+        <a
+          href="https://sowwhat.dukegardentips.com/"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary !py-2 !px-4 !text-xs !rounded-lg"
+        >
+          Try Free
+        </a>
+        <button
+          id="mobile-menu-toggle"
+          class="w-10 h-10 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6 burger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg class="w-6 h-6 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden fixed inset-0 top-[72px] bg-forest-900/98 backdrop-blur-lg z-40"
+  >
+    <nav class="flex flex-col items-center justify-center gap-6 py-12 px-6">
+      <a href="/zone/" class="text-white text-xl font-medium hover:text-sage-300 transition-colors mobile-nav-link">
+        Zone Guides
+      </a>
+      <a href="/blog/" class="text-white text-xl font-medium hover:text-sage-300 transition-colors mobile-nav-link">
+        Blog
+      </a>
+      <a href="/tools/" class="text-white text-xl font-medium hover:text-sage-300 transition-colors mobile-nav-link">
+        Tools
+      </a>
+      <a href="/products/" class="text-white text-xl font-medium hover:text-sage-300 transition-colors mobile-nav-link">
+        Products
+      </a>
+      <div class="w-16 h-px bg-white/20 my-2"></div>
+      <a
+        href="https://try.dukegardentips.com"
+        target="_blank"
+        rel="noopener"
+        class="btn-primary !text-lg w-full max-w-xs text-center justify-center"
+      >
+        Try Garden Copilot Free →
+      </a>
+      <a
+        href="https://book.dukegardentips.com"
+        target="_blank"
+        rel="noopener"
+        class="btn-secondary !text-lg w-full max-w-xs text-center justify-center"
+      >
+        Get the Masterclass →
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Default transparent state (over hero) */
+  #site-header {
+    background: transparent;
+  }
+
+  /* Scrolled state */
+  #site-header.scrolled {
+    background: rgba(253, 251, 245, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 12px rgba(26, 46, 16, 0.08);
+  }
+
+  #site-header.scrolled .header-scrolled-text {
+    color: #1A2E10;
+  }
+
+  #site-header.scrolled .header-scrolled-link {
+    color: rgba(26, 46, 16, 0.7);
+  }
+
+  #site-header.scrolled .header-scrolled-link:hover {
+    color: #1A2E10;
+  }
+
+  #site-header.scrolled #mobile-menu-toggle {
+    color: #1A2E10;
+  }
+
+  /* Font heading class */
+  .font-heading {
+    font-family: var(--font-family-heading);
+  }
+</style>
+
+<script>
+  // Header scroll behavior
+  const header = document.getElementById('site-header');
+  let lastScrollY = window.scrollY;
+
+  function updateHeader() {
+    if (window.scrollY > 80) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+    lastScrollY = window.scrollY;
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const burgerIcon = toggle?.querySelector('.burger-icon');
+  const closeIcon = toggle?.querySelector('.close-icon');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    burgerIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  });
+
+  // Close mobile menu on link click
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      burgerIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

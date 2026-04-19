@@ -1,0 +1,20 @@
+# Duke Garden Tips — robots.txt
+# AI-bot friendly (GEO 2026)
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://dukegardentips.com/sitemap-index.xml

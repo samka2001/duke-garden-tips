@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ===== Duke Garden Tips — Design System (Tailwind v4) ===== */
+
+@theme {
+  /* Forest Green Palette */
+  --color-forest-950: #0F1A09;
+  --color-forest-900: #1A2E10;
+  --color-forest-800: #243B16;
+  --color-forest-700: #2D5016;
+  --color-forest-600: #3B7A1E;
+  --color-forest-500: #4A9226;
+  --color-forest-400: #5DAD35;
+
+  /* Sage (secondary) */
+  --color-sage-500: #6B8F50;
+  --color-sage-400: #7C9A5E;
+  --color-sage-300: #9BB47E;
+  --color-sage-200: #C4D4AC;
+  --color-sage-100: #E2EACF;
+
+  /* Cream / Warm Neutrals */
+  --color-cream-50: #FDFBF5;
+  --color-cream-100: #F8F6F0;
+  --color-cream-200: #EDE8DA;
+  --color-cream-300: #DDD5C0;
+
+  /* Amber Accent (for CTAs / highlights) */
+  --color-amber-500: #D4A843;
+  --color-amber-400: #E0BC5A;
+
+  /* Typography */
+  --font-family-heading: Arial, Helvetica, sans-serif;
+  --font-family-body: Arial, Helvetica, sans-serif;
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(26, 46, 16, 0.08);
+  --shadow-card-hover: 0 8px 40px rgba(26, 46, 16, 0.15);
+  --shadow-cta: 0 4px 14px rgba(59, 122, 30, 0.35);
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-body);
+  color: #2C3319;
+  background-color: var(--color-cream-50);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  line-height: 1.15;
+}
+
+/* ===== Animations ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slide-in-right 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* ===== Scroll-triggered animations ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== CTA Button Effects ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-forest-600), var(--color-forest-500));
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-cta);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(59, 122, 30, 0.45);
+  background: linear-gradient(135deg, var(--color-forest-500), var(--color-forest-400));
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+/* Dark bg variant */
+.btn-secondary--dark {
+  color: var(--color-forest-800);
+  border-color: var(--color-forest-700);
+}
+.btn-secondary--dark:hover {
+  background: var(--color-forest-800);
+  color: white;
+  border-color: var(--color-forest-800);
+}
+
+/* ===== Card Styles ===== */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+  border: 1px solid rgba(26, 46, 16, 0.06);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* ===== Selection Color ===== */
+::selection {
+  background-color: var(--color-sage-200);
+  color: var(--color-forest-900);
+}

@@ -1,0 +1,477 @@
+
+ТЗ НА САЙТ
+dukegardentips.com
+Authority Hub · Brand Media · SEO + GEO 2026
+
+Duke Garden Tips  ·  Версия 1.0  ·  2026
+
+
+0. Структура доменов
+Перед началом работы над главным сайтом — итоговая карта доменов проекта.
+
+Домен / поддомен
+Что там
+Задача
+dukegardentips.com
+Главный Authority Hub (СОЗДАТЬ)
+SEO-трафик + мост между продуктами
+try.dukegardentips.com
+Прелендинг Garden Copilot (оставить)
+Конверсия из соцсетей → триал
+sowwhat.dukegardentips.com
+Само приложение (оставить)
+Онбординг после триала
+book.dukegardentips.com
+Прелендинг Masterclass (ПЕРЕНЕСТИ)
+Конверсия в покупку книги
+
+⚡ Приоритет действий
+1. Перенести прелендинг книги с dukegardentips.com на book.dukegardentips.com
+2. Создать главный сайт на dukegardentips.com согласно этому ТЗ
+3. Все соцсети → ссылка на главный домен, не на отдельные продукты напрямую
+
+1. Цель сайта
+Сайт — не магазин двух товаров. Это авторитетный бренд-медиа ресурс Дюка по умному огородничеству для американских семей. Люди приходят за бесплатной пользой, а потом естественно конвертируются в покупателей.
+
+Чем НЕ является
+Чем ЯВЛЯЕТСЯ
+Лендинг с кнопкой «Купи»
+Авторитетный образовательный хаб
+Агрегатор двух продуктов
+Личный бренд Дюка как эксперта
+SEO-статейник с водой
+Fact Cluster ресурс (GEO-оптимизированный)
+Одностраничник
+Многостраничный сайт с органическим трафиком
+
+2. Архитектура сайта
+Сайт состоит из 6 ключевых разделов + вспомогательных технических страниц.
+
+URL
+Название раздела
+/
+Главная (Hero)
+/blog/
+Блог / Garden Tips
+/tools/
+Бесплатные инструменты
+/about/
+О Дюке (E-E-A-T страница)
+/products/
+Продукты (мягкая страница)
+/zone/[state]/
+Зональные страницы (SEO)
+/plant/[vegetable]/
+Страницы по культурам (SEO)
+
+
+3. Главная страница (/)
+3.1 Hero-секция (первый экран)
+РАСПОЛОЖЕНИЕ
+Полноэкранный блок. Слева — текст и CTA. Справа — фото Дюка на фоне огорода или скриншот приложения.
+
+Копирайт Hero
+НАДЗАГОЛОВОК (мелко, зелёный): Practical wisdom for US home gardeners
+H1: Know exactly what to do in your garden — today.
+Подзаголовок: Zone-smart advice for containers and raised beds, guided by your ZIP code and USDA zone.
+CTA #1 (зелёная кнопка): Try Garden Copilot Free → (ведёт на try.dukegardentips.com)
+CTA #2 (контурная кнопка): Get the Masterclass → (ведёт на book.dukegardentips.com)
+Под кнопками (мелко): Join 500+ home gardeners getting zone-specific tips weekly
+
+ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ
+Фон: тёмно-зелёный (#1A2E10) или фото огорода с overlay
+Мобильная версия: кнопки стакаются вертикально, фото уходит под текст
+Загрузка < 2 сек. Фото в WebP формате
+3.2 Social Proof полоска
+РАСПОЛОЖЕНИЕ
+Узкая полоска сразу под Hero (тёмный фон или светлый контрастный).
+
+Блок
+Контент
+Цифра 1
+290K followers — Facebook community
+Цифра 2
+4,000+ families use the Masterclass
+Цифра 3
+500+ gardeners on the Copilot waitlist
+Цифра 4
+USDA Zones 3–11 covered
+3.3 «Для кого этот сайт» (Pain Points)
+РАСПОЛОЖЕНИЕ
+3 карточки в ряд. На мобиле — стак вертикально.
+
+Карточка
+Боль (цитата)
+Решение
+1
+"Am I too early or too late?"
+Planting calendar by your exact ZIP + USDA zone
+2
+"What's wrong with these leaves?"
+Photo diagnosis — plain English, no Latin
+3
+"I lose track of my plants"
+Garden tracker: beds, containers, harvest status
+3.4 Секция «Meet Duke»
+РАСПОЛОЖЕНИЕ
+Двухколоночный блок: слева фото Дюка, справа текст + credibility bullets.
+
+Контент секции
+H2: Real gardening advice from 40 years of backyard experience
+Текст (2-3 предложения): личная история, почему создал продукты
+Буллеты: 40 years growing food · USDA-verified zone expertise · 50 crops explained · Plain English, zero jargon
+CTA: Read Duke's story → (ведёт на /about/)
+3.5 Секция продуктов
+РАСПОЛОЖЕНИЕ
+Два больших блока side-by-side. НЕ агрессивные продажники — карточки с описанием пользы.
+
+Garden Copilot (App)
+Backyard Masterclass (Book)
+Для кого: Gardeners who want daily AI guidance
+Для кого: Beginners who want a complete system
+Что делает: Zone-aware AI assistant, photo diagnosis, planting calendar
+Что даёт: 6 modules, 50 crops, soil + pest + storage
+Цена: Free 3-day trial
+Цена: One-time purchase, 30-day guarantee
+CTA: Start Free Trial →
+CTA: Get the Masterclass →
+3.6 Последние статьи из блога
+РАСПОЛОЖЕНИЕ
+3 карточки последних статей. Заголовок секции: «Latest from the Garden Blog».
+Каждая карточка: заголовок статьи + категория (тег зоны) + дата + кнопка Read More
+Под карточками: кнопка «View All Articles →» ведёт на /blog/
+3.7 Email-захват (Newsletter)
+РАСПОЛОЖЕНИЕ
+Полноширинный блок. Зелёный фон. Располагается перед футером.
+
+Контент блока
+H2: Get free zone-specific tips every week
+Подзаголовок: Enter your ZIP code and we'll send planting reminders for your exact USDA zone.
+Форма: [Email field] [ZIP field] [Subscribe button]
+Под формой: No spam. Unsubscribe anytime. 500+ gardeners already joined.
+После подписки: редирект или inline сообщение «Check your inbox — your first tips are on the way!»
+
+СВЯЗЬ С ПРОДУКТАМИ
+Email-последовательность (5-7 писем) после подписки плавно ведёт к триалу Copilot или покупке книги. Не навязчиво — через полезный контент.
+
+
+4. Блог / Garden Tips (/blog/)
+4.1 Страница-архив блога
+H1: Garden Tips by Duke
+Фильтры по категориям: All · By Zone · By Vegetable · Pest & Disease · Tools & Gear
+Сетка статей: 2 колонки на десктопе, 1 на мобиле
+Каждая карточка: изображение + тег зоны + заголовок + дата + 2 строки preview
+Пагинация или infinite scroll
+4.2 Структура каждой статьи
+ЭТО КРИТИЧЕСКИ ВАЖНО ДЛЯ SEO И GEO
+
+Элемент
+Требование
+H1
+Содержит основной ключевой запрос (entity + intent)
+Первый абзац
+Прямой ответ на вопрос в первых 100 символах — для LLM-парсинга
+Структура
+H2 → 2-3 плотных параграфа. Не длинные простыни текста
+Таблицы
+Минимум 1 таблица с данными (зоны, сроки, температуры)
+Schema.org
+Article + FAQ разметка на каждой странице
+Внутренние ссылки
+Минимум 2-3 ссылки на /zone/, /plant/, /tools/
+CTA блок
+1-2 CTA в конце статьи (не в середине)
+
+Пример структуры статьи: «When to plant tomatoes by USDA zone»
+H1: When to Plant Tomatoes: Complete Guide by USDA Zone (2026)
+Intro (100 слов): прямой ответ — таблица зоны/дата
+H2: Tomato Planting Dates by Zone — таблица Zone 3-11 × Indoor start / Transplant / Harvest
+H2: How to Read Your USDA Zone — 2-3 параграфа
+H2: Soil Temperature Requirements — таблица + числа
+H2: Common Mistakes by Zone — буллеты
+CTA Box: «Garden Copilot calculates exact dates for your ZIP» → кнопка триала
+FAQ (Schema): 4-5 вопросов с короткими ответами
+4.3 Приоритетные темы для первых 20 статей
+ТИП 1: ЗОНАЛЬНЫЕ (ОСНОВНОЙ SEO-ТРАФИК)
+When to plant [vegetable] in Zone [X]
+Best vegetables to grow in [State] 2026
+USDA Zone [X] spring planting guide
+ТИП 2: ДИАГНОСТИКА ПРОБЛЕМ (КОНВЕРСИОННЫЙ ТРАФИК)
+Tomato leaves turning yellow: 7 causes and fixes
+White spots on zucchini leaves: diagnosis guide
+Why are my pepper plants not growing?
+ТИП 3: ИНСТРУМЕНТАЛЬНЫЕ (GEO-ТРАФИК ИЗ AI-ПОИСКОВИКОВ)
+Best garden AI apps for US home gardeners 2026
+Free planting calendar by ZIP code
+How to read a USDA hardiness zone map
+
+
+5. Инструменты (/tools/)
+Страница с бесплатными интерактивными инструментами. Это главный магнит для GEO-трафика и email-захвата.
+
+5.1 Planting Calendar Tool
+Описание инструмента
+Название: Free Planting Calendar by ZIP Code
+Как работает: пользователь вводит ZIP → система определяет USDA зону → показывает таблицу посева/высадки/сбора для 10-15 основных культур
+Лид-магнит: «Get your full 50-crop calendar by email» → email capture → конверсия в Copilot
+Связь с продуктом: «Want real-time updates and AI advice? Try Garden Copilot free →»
+5.2 Zone Lookup Tool
+Описание инструмента
+Название: Find Your USDA Zone by ZIP Code
+Как работает: вводишь ZIP → получаешь зону + средние даты последнего / первого заморозка
+Простейший инструмент, но очень высокочастотный запрос
+После результата: «Now see what to plant this month →» ссылка на Planting Calendar
+5.3 Garden Planner (Light)
+Описание инструмента
+Упрощённая версия трекера из Copilot
+Пользователь добавляет 1-3 культуры, выбирает зону → получает базовый план ухода
+CTA: «Full garden tracking with AI assistant → Garden Copilot (free trial)»
+
+6. О Дюке (/about/)
+Это E-E-A-T страница — крайне важна для Google в 2026 году. Поисковик оценивает Experience, Expertise, Authoritativeness, Trustworthiness.
+
+Блок
+Содержание
+Hero фото
+Профессиональное фото Дюка в огороде (не студийное)
+Bio (200-300 слов)
+Личная история: откуда, сколько лет в теме, что вырастил
+Цифры credibility
+40 лет опыта · 290K Facebook community · 4000+ students · 50 культур
+Миссия
+«I believe every American family can grow real food at home»
+Медиа / As Seen In
+Если есть упоминания в прессе, YouTube статистика, отзывы
+Продукты от Дюка
+Два блока: Copilot + Masterclass с описанием «почему я создал это»
+
+7. Страница продуктов (/products/)
+Эта страница существует для SEO-запросов типа «Duke Garden Tips products» и для пользователей, которые хотят найти все продукты в одном месте. Она НЕ агрессивный продажник.
+
+H1: Duke's Garden Products
+Подзаголовок: Tools and courses to help you grow more food at home
+Два блока side-by-side с карточками продуктов (аналог секции 3.5 на главной, но более детально)
+Каждый блок: название → для кого → что внутри → цена → CTA кнопка
+FAQ секция внизу: «Which product is right for me?» с матрицей выбора
+
+
+8. Зональные страницы (/zone/[state]/)
+Это главный SEO-актив сайта. 50 страниц по штатам × зонам. Создаются программно с уникальным контентом на базе шаблона.
+
+8.1 Структура каждой зональной страницы
+Блок
+Контент
+H1
+Gardening in [State]: USDA Zone Guide + Planting Calendar 2026
+Zone info
+Какие зоны в штате, средние температуры, даты заморозков
+Planting table
+Топ-10 культур × Indoor start / Transplant / Harvest для этого штата
+Best vegetables
+Список из 5-7 культур, которые лучше всего растут именно здесь
+Challenges
+Типичные проблемы региона (засуха, влажность, вредители)
+CTA
+«Get your personalized [State] planting calendar → Garden Copilot»
+
+8.2 Приоритетные штаты (первая волна)
+Начать с самых населённых и с высоким интересом к огородничеству:
+Texas (Zone 6-9) — огромный рынок, широкий диапазон зон
+California (Zone 5-11) — самый разнообразный климат
+Florida (Zone 8-11) — круглогодичный сезон, много запросов
+Ohio, Pennsylvania, New York (Zone 5-7) — высокая плотность населения
+North Carolina, Georgia (Zone 6-8) — растущий интерес
+
+9. Страницы по культурам (/plant/[vegetable]/)
+30-50 страниц по основным овощным культурам. Формат — Fact Cluster, не статья.
+
+Блок
+Контент
+H1
+How to Grow [Vegetable]: Complete Guide by USDA Zone
+Quick Facts таблица
+Days to maturity · Sun · Water · pH · Spacing
+Planting dates table
+Zone 3 → Zone 11 × Start indoors / Transplant / Direct sow
+Growth stages
+Схема или таблица стадий роста по неделям
+Common problems
+Топ-5 болезней/вредителей + диагностика
+Companion planting
+С чем сажать рядом, с чем нельзя
+Harvest & storage
+Признаки готовности + как хранить
+CTA
+«Struggling with [vegetable]? Ask the AI → Garden Copilot»
+
+
+10. Навигация и футер
+10.1 Хедер
+Элемент
+Содержание
+Лого
+Duke Garden Tips — зелёный логотип (как на текущих лендингах)
+Меню (десктоп)
+Garden Tips | Tools | About Duke | Products
+CTA кнопка
+Try Copilot Free → (зелёная, всегда видна)
+Мобиль
+Бургер-меню + CTA кнопка остаётся
+10.2 Футер
+Колонка
+Содержание
+Колонка 1: Бренд
+Лого + короткое описание + соцсети (Facebook, YouTube, TikTok, Threads)
+Колонка 2: Explore
+Blog · Tools · Zone Guide · Plant Guide
+Колонка 3: Products
+Garden Copilot · Backyard Masterclass
+Колонка 4: Duke
+About · Contact · Privacy Policy · Terms
+Нижняя строка
+© 2026 Duke Garden Tips · All rights reserved
+
+11. Технические требования SEO + GEO
+11.1 On-page требования
+Каждая страница: уникальный H1 + meta title + meta description
+Meta title формат: [Primary Keyword] — Duke Garden Tips
+Первые 100 символов контента = прямой ответ (для LLM-парсинга)
+Минимум 1 таблица с данными на контентных страницах
+11.2 Schema.org разметка
+Страница
+Schema тип
+Главная
+Organization + Person (Duke)
+Статьи блога
+Article + FAQ + BreadcrumbList
+Зональные страницы
+Article + Table + BreadcrumbList
+Страница About
+Person (E-E-A-T)
+Продукты
+Product + Review + AggregateRating
+Инструменты
+WebApplication + SoftwareApplication
+11.3 Технический стек (рекомендации)
+Next.js 14+ (App Router) — серверный рендеринг, критично для LLM-ботов
+Или Astro — если блог без сложной интерактивности
+ВАЖНО: Весь ключевой контент в initial HTML, не в клиентском JS
+Изображения: WebP + lazy load + alt теги с ключевыми словами
+Core Web Vitals: LCP < 2.5s, CLS < 0.1, INP < 200ms
+Sitemap.xml + robots.txt с явным разрешением для GPTBot, PerplexityBot
+11.4 Robots.txt — разрешения для AI-ботов
+
+robots.txt пример
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://dukegardentips.com/sitemap.xml
+
+
+12. Стратегия CTA и интеграция продуктов
+12.1 Матрица CTA по типу страниц
+Тип страницы
+CTA для Copilot
+CTA для Masterclass
+Зональные страницы
+Get exact dates for your ZIP →
+—
+Диагностические статьи
+Diagnose with AI photo scan →
+—
+Статьи для новичков
+—
+Learn the full system →
+Plant pages
+Track this plant in Copilot →
+See full guide in Masterclass →
+Tools страницы
+Full features in Garden Copilot →
+—
+Главная
+Try Free Trial → (primary)
+Get Masterclass → (secondary)
+
+12.2 Правило CTA в статьях
+Максимум 2 CTA на статью — не больше
+Первый CTA — не раньше чем в середине статьи (после того как дали ценность)
+Второй CTA — в конце, после FAQ
+Формат: нативный блок с зелёным фоном, не баннер
+Текст CTA: описывает пользу, не «Купи» — «Let AI calculate exact dates for Zone 7»
+12.3 Email воронка после подписки
+Письмо
+Контент и цель
+День 0 (сразу)
+Welcome + PDF «Quick Start Guide for your Zone»
+День 2
+«Biggest mistake gardeners in Zone X make» — полезная статья
+День 4
+«How I diagnose plant problems in 30 seconds» — intro к Copilot
+День 7
+Кейс пользователя Copilot + мягкий CTA на триал
+День 10
+«Is the Masterclass right for you?» — quiz или описание
+День 14
+Финальный CTA: триал заканчивается или скидка на книгу
+
+13. Контентный план (первые 3 месяца)
+Месяц 1: Фундамент
+Запуск главной страницы со всеми секциями
+5 зональных страниц (TX, CA, FL, OH, NC)
+5 статей блога (зональные + диагностика)
+Инструмент Zone Lookup
+Email-захват + первая автоматическая серия писем
+Месяц 2: Контентное ускорение
+10 страниц по культурам (томат, перец, огурец, кабачок, салат...)
+10 статей блога (mix зональных и диагностических)
+Planting Calendar Tool
+Страница /about/ с полным E-E-A-T
+Месяц 3: SEO momentum
+Ещё 15 зональных страниц
+15 статей блога
+Синдикация контента: Reddit, Quora, Medium — со ссылками на сайт
+Первые отзывы пользователей на страницах продуктов
+
+14. KPI и ожидания по трафику
+
+Период
+Ожидаемый трафик
+Основной источник
+Месяц 1-2
+0 — 200 визитов/мес
+Брендовые запросы, соцсети
+Месяц 3-4
+500 — 1,500 визитов/мес
+Зональные страницы, long-tail
+Месяц 5-6
+2,000 — 5,000 визитов/мес
+Plant pages, блог
+Месяц 7-9
+5,000 — 15,000 визитов/мес
+SEO momentum + GEO-трафик
+Месяц 10-12
+15,000 — 40,000 визитов/мес
+Полная индексация + Authority
+
+Ключевые метрики для отслеживания
+Google Search Console: impressions, clicks, position по зональным запросам
+Email list growth: цель — 100 новых подписчиков в месяц к 6-му месяцу
+Trial signups из органики: отдельный UTM параметр для SEO-трафика
+AI поисковики: Perplexity Analytics (если есть) + мониторинг brand mentions
+
+
+Итог
+
+dukegardentips.com = Brand × Authority × SEO
+Этот сайт — не просто площадка для продажи двух продуктов. Это долгосрочный актив, который работает на тебя 24/7: привлекает органический трафик, строит доверие к бренду Дюка, и плавно конвертирует посетителей в пользователей Garden Copilot и покупателей Masterclass. При правильном исполнении через 9-12 месяцев сайт станет самым стабильным и дешёвым каналом привлечения клиентов — без рекламного бюджета.
+
+© 2026 Duke Garden Tips
